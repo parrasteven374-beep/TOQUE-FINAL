@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToqueFinal — Términos de Servicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ECC71;
+            --primary-dark: #27AE60;
+            --accent: #FF6B35;
+            --bg: #F0F4F8;
+            --surface: #FFFFFF;
+            --text: #1A202C;
+            --text-sec: #4A5568;
+            --muted: #A0AEC0;
+            --border: #E2E8F0;
+            --r: 14px;
+            --sh: 0 4px 16px rgba(0,0,0,.09);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+        .page { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--bg); }
+        .top-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem 1rem 1rem .5rem; position: sticky; top: 0;
+            background: var(--bg); z-index: 10;
+        }
+        .top-bar h3 { font-size: 1.1rem; flex: 1; text-align: center; }
+        .back-btn {
+            width: 38px; height: 38px; border-radius: 50%; border: none;
+            background: var(--surface); cursor: pointer; display: flex;
+            align-items: center; justify-content: center; box-shadow: var(--sh);
+        }
+        .content { padding: 0 1.25rem 3rem; }
+        .section-card {
+            background: var(--surface); border-radius: var(--r);
+            padding: 1.5rem 1.25rem; box-shadow: var(--sh);
+        }
+        .date { color: var(--text-sec); font-size: .88rem; line-height: 1.8; margin-bottom: 1rem; font-weight: 600; }
+        .intro { color: var(--text-sec); font-size: .88rem; line-height: 1.8; margin-bottom: 1rem; }
+        h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .5rem; margin-top: 1.25rem; }
+        p { color: var(--text-sec); font-size: .88rem; line-height: 1.8; margin-bottom: 1rem; }
+        .logo-area { text-align: center; padding: 1.5rem 0 .75rem; }
+        .logo-area svg { width: 50px; height: 50px; }
+        .logo-area h1 { font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); margin-top: .5rem; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="top-bar">
+            <button class="back-btn" onclick="history.back()">
+                <span class="material-icons-outlined">chevron_left</span>
+            </button>
+            <h3>Términos de Servicio</h3>
+            <div style="width:38px"></div>
+        </div>
+        <div class="content">
+            <div class="logo-area">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 10 L95 35 L85 35 L85 90 L70 90 L70 50 L60 35 L50 50 L50 90 L35 90 L35 35 L25 35 Z" fill="#2ECC71"/>
+                    <path d="M40 92 L80 92 L80 105 L40 105 Z" fill="#2ECC71"/>
+                </svg>
+                <h1>ToqueFinal</h1>
+            </div>
+            <div class="section-card">
+                <p class="date">Última actualización: Agosto 2026</p>
+                <p class="intro">Bienvenido a ToqueFinal. Al acceder y utilizar nuestra plataforma, aceptas los siguientes términos y condiciones de uso.</p>
+
+                <h4>1. Aceptación de los Términos</h4>
+                <p>Al crear una cuenta o utilizar ToqueFinal, usted acepta estar sujeto a estos Términos de Servicio. Si no está de acuerdo con alguno de estos términos, no debe utilizar la plataforma.</p>
+
+                <h4>2. Servicio</h4>
+                <p>ToqueFinal es una plataforma de comercio electrónico que permite a los usuarios comprar productos frescos de mercado para entrega a domicilio. El servicio está disponible únicamente en Colombia.</p>
+
+                <h4>3. Cuenta de Usuario</h4>
+                <p>Para utilizar el servicio, usted debe crear una cuenta proporcionando información veraz y actualizada. Usted es responsable de mantener la confidencialidad de su contraseña y de todas las actividades que ocurran en su cuenta.</p>
+
+                <h4>4. Pedidos y Pagos</h4>
+                <p>Los precios mostrados incluyen impuestos aplicables. El pago se realiza al momento de confirmar el pedido. Nos reservamos el derecho de cancelar pedidos en caso de error de precios o disponibilidad de productos.</p>
+
+                <h4>5. Entregas</h4>
+                <p>Los tiempos de entrega son estimados y pueden variar según la zona geográfica y la disponibilidad del producto. ToqueFinal no se responsabiliza por retrasos causados por circunstancias ajenas a nuestro control.</p>
+
+                <h4>6. Devoluciones</h4>
+                <p>Si recibe un producto defectuoso o incorrecto, puede solicitar un reembolso o reemplazo dentro de las 24 horas posteriores a la entrega, contactando nuestro servicio al cliente.</p>
+
+                <h4>7. Modificaciones</h4>
+                <p>ToqueFinal se reserva el derecho de modificar estos términos en cualquier momento. Los cambios serán efectivos al ser publicados en la plataforma. El uso continuado del servicio implica la aceptación de los cambios.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

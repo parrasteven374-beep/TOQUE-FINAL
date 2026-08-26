@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToqueFinal — Panel Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ECC71;
+            --primary-dark: #27AE60;
+            --accent: #FF6B35;
+            --bg: #F0F4F8;
+            --surface: #FFFFFF;
+            --text: #1A202C;
+            --text-sec: #4A5568;
+            --muted: #A0AEC0;
+            --border: #E2E8F0;
+            --r: 14px;
+            --r-lg: 24px;
+            --sh: 0 4px 16px rgba(0,0,0,.09);
+            --tr: all .22s cubic-bezier(.4,0,.2,1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+        .page { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--bg); }
+        .top-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem 1rem 1rem .5rem; position: sticky; top: 0;
+            background: var(--bg); z-index: 10;
+        }
+        .top-bar h3 { font-size: 1.1rem; flex: 1; text-align: center; }
+        .back-btn {
+            width: 38px; height: 38px; border-radius: 50%; border: none;
+            background: var(--surface); cursor: pointer; display: flex;
+            align-items: center; justify-content: center; box-shadow: var(--sh);
+        }
+        .content { padding: 0 1.25rem 3rem; }
+
+        .auth-card {
+            background: var(--surface); border-radius: var(--r-lg);
+            padding: 2rem 1.5rem; box-shadow: var(--sh); text-align: center;
+            margin-top: 2rem;
+        }
+        .auth-card .icon { font-size: 3.5rem; color: var(--accent); margin-bottom: .75rem; }
+        .auth-card h2 { font-size: 1.2rem; margin-bottom: .35rem; }
+        .auth-card .subtitle { font-size: .85rem; color: var(--text-sec); margin-bottom: 1.5rem; }
+        .input-group { margin-bottom: 1rem; text-align: left; }
+        .input-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--text-sec); margin-bottom: .3rem; }
+        .input-group input {
+            width: 100%; padding: .85rem 1rem; border: 2px solid var(--border); border-radius: var(--r);
+            font-size: .92rem; font-family: inherit; outline: none; transition: var(--tr); background: var(--bg);
+        }
+        .input-group input:focus { border-color: var(--primary); background: white; }
+        .btn-primary {
+            width: 100%; padding: 1rem; font-size: 1rem; font-weight: 700; border: none;
+            border-radius: var(--r); cursor: pointer; transition: var(--tr);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; letter-spacing: .2px; font-family: inherit;
+            box-shadow: 0 4px 14px rgba(46,204,113,.35); margin-top: .5rem;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(46,204,113,.45); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-danger {
+            width: 100%; padding: .85rem; font-size: .92rem; font-weight: 700; border: none;
+            border-radius: var(--r); cursor: pointer; transition: var(--tr);
+            background: linear-gradient(135deg, #EF4444, #DC2626); color: white;
+            font-family: inherit; box-shadow: 0 4px 14px rgba(239,68,68,.3);
+        }
+        .btn-danger:hover { transform: translateY(-2px); }
+        .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+        .section-card {
+            background: var(--surface); border-radius: var(--r);
+            padding: 1.25rem; box-shadow: var(--sh); margin-bottom: 1rem;
+        }
+        .section-card h4 { font-size: .95rem; font-weight: 700; margin-bottom: .75rem; color: var(--accent); }
+        .admin-actions { display: flex; gap: .5rem; margin-bottom: 1rem; }
+        .admin-actions button { flex: 1; }
+
+        .prod-item {
+            display: flex; align-items: center; gap: .75rem;
+            padding: .75rem 0; border-bottom: 1px solid var(--border);
+        }
+        .prod-item:last-child { border-bottom: none; }
+        .prod-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: white; flex-shrink: 0;
+        }
+        .prod-info { flex: 1; min-width: 0; }
+        .prod-info strong { font-size: .88rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .prod-info p { font-size: .78rem; color: var(--muted); margin: 0; }
+        .btn-delete {
+            padding: .4rem .7rem; border-radius: 8px; border: none;
+            background: #FEE2E2; color: #EF4444; font-size: .78rem; font-weight: 600;
+            cursor: pointer; font-family: inherit; transition: var(--tr);
+        }
+        .btn-delete:hover { background: #FECACA; }
+
+        .toast {
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            background: #1A202C; color: white; padding: .85rem 1.5rem;
+            border-radius: 9999px; font-size: .88rem; font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 100;
+            opacity: 0; transition: opacity .3s;
+        }
+        .toast.show { opacity: 1; }
+
+        .logo-area { text-align: center; padding: 1rem 0 .5rem; }
+        .logo-area svg { width: 45px; height: 45px; }
+        .logo-area h1 { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); margin-top: .35rem; }
+        .login-subtitle { font-size: .85rem; color: var(--muted); text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- AUTH SCREEN -->
+        <div id="auth-screen">
+            <div class="top-bar">
+                <button class="back-btn" onclick="history.back()">
+                    <span class="material-icons-outlined">chevron_left</span>
+                </button>
+                <h3>Acceso Admin</h3>
+                <div style="width:38px"></div>
+            </div>
+            <div class="content">
+                <div class="auth-card">
+                    <span class="material-icons-outlined icon">admin_panel_settings</span>
+                    <h2>Panel de Administración</h2>
+                    <p class="subtitle">Solo administradores autorizados</p>
+                    <div class="input-group">
+                        <label>Usuario</label>
+                        <input type="text" id="admin-user" placeholder="Usuario administrador">
+                    </div>
+                    <div class="input-group">
+                        <label>Clave</label>
+                        <input type="password" id="admin-pass" placeholder="Clave de administrador">
+                    </div>
+                    <button class="btn-primary" onclick="doAdminLogin()">Entrar al panel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div id="admin-screen" style="display:none">
+            <div class="top-bar">
+                <button class="back-btn" onclick="history.back()">
+                    <span class="material-icons-outlined">chevron_left</span>
+                </button>
+                <h3>Panel Admin</h3>
+                <div style="width:38px"></div>
+            </div>
+            <div class="content">
+                <div class="section-card">
+                    <h4>Gestión de Productos</h4>
+                    <div class="admin-actions">
+                        <button class="btn-primary" onclick="showAddForm()">+ Agregar producto</button>
+                    </div>
+                    <div id="add-form" style="display:none;margin-bottom:1rem;padding:1rem;background:var(--bg);border-radius:var(--r)">
+                        <div class="input-group">
+                            <label>Categoría</label>
+                            <select id="add-section" style="width:100%;padding:.7rem;border:2px solid var(--border);border-radius:var(--r);font-family:inherit;font-size:.88rem;background:white">
+                                <option value="">Seleccionar categoría</option>
+                                <option value="Frutas">Frutas</option>
+                                <option value="Verduras">Verduras</option>
+                                <option value="Lácteos">Lácteos</option>
+                                <option value="Panadería">Panadería</option>
+                                <option value="Abarrotes">Abarrotes</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Nombre del producto</label>
+                            <input type="text" id="add-name" placeholder="Ej: Manzana Roja">
+                        </div>
+                        <div class="input-group">
+                            <label>Precio (COP)</label>
+                            <input type="number" id="add-price" placeholder="Ej: 5000" min="1">
+                        </div>
+                        <div class="input-group">
+                            <label>Emoji</label>
+                            <input type="text" id="add-emoji" placeholder="Ej: 🍎" maxlength="2">
+                        </div>
+                        <div style="display:flex;gap:.5rem">
+                            <button class="btn-primary" style="flex:1" onclick="addProduct()">Guardar</button>
+                            <button class="btn-danger" style="flex:1" onclick="hideAddForm()">Cancelar</button>
+                        </div>
+                    </div>
+                    <div id="admin-products-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const SECTION_GRADIENTS = {
+            Frutas: 'linear-gradient(135deg,#FF6B35,#FF8F65)',
+            Verduras: 'linear-gradient(135deg,#2ECC71,#27AE60)',
+            Lácteos: 'linear-gradient(135deg,#3B82F6,#60A5FA)',
+            Panadería: 'linear-gradient(135deg,#F59E0B,#FBBF24)',
+            Abarrotes: 'linear-gradient(135deg,#8B5CF6,#A78BFA)'
+        };
+
+        function formatCOP(v) {
+            return '$' + v.toLocaleString('es-CO');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        function doAdminLogin() {
+            const user = document.getElementById('admin-user').value.trim();
+            const pass = document.getElementById('admin-pass').value;
+            if (user === 'CREADOR' && pass === '12345ADMIN') {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('admin-screen').style.display = 'block';
+                renderProducts();
+            } else {
+                showToast('Credenciales de administrador incorrectas');
+            }
+        }
+
+        function renderProducts() {
+            const state = JSON.parse(sessionStorage.getItem('toquefinal_state') || '{}');
+            const sections = state.sections || [];
+            const container = document.getElementById('admin-products-list');
+            container.innerHTML = '';
+            let count = 0;
+            sections.forEach(sec => {
+                sec.products.forEach(prod => {
+                    count++;
+                    const div = document.createElement('div');
+                    div.className = 'prod-item';
+                    div.innerHTML = `
+                        <div class="prod-icon" style="background:${prod.gradient}">${prod.emoji}</div>
+                        <div class="prod-info">
+                            <strong>${prod.name}</strong>
+                            <p>${prod.sectionName} · ${formatCOP(prod.price)}</p>
+                        </div>
+                        <button class="btn-delete" onclick="deleteProduct(${prod.id})">Eliminar</button>
+                    `;
+                    container.appendChild(div);
+                });
+            });
+            if (count === 0) {
+                container.innerHTML = '<p style="text-align:center;color:var(--muted);padding:1.5rem;font-size:.88rem">No hay productos registrados</p>';
+            }
+        }
+
+        function showAddForm() {
+            document.getElementById('add-form').style.display = 'block';
+            document.getElementById('add-section').value = '';
+            document.getElementById('add-name').value = '';
+            document.getElementById('add-price').value = '';
+            document.getElementById('add-emoji').value = '';
+        }
+
+        function hideAddForm() {
+            document.getElementById('add-form').style.display = 'none';
+        }
+
+        function addProduct() {
+            const sectionName = document.getElementById('add-section').value;
+            const name = document.getElementById('add-name').value.trim();
+            const price = parseInt(document.getElementById('add-price').value);
+            const emoji = document.getElementById('add-emoji').value.trim() || '📦';
+            if (!sectionName) { showToast('Selecciona una categoría'); return; }
+            if (!name) { showToast('Ingresa el nombre del producto'); return; }
+            if (isNaN(price) || price <= 0) { showToast('Precio no válido'); return; }
+            const state = JSON.parse(sessionStorage.getItem('toquefinal_state') || '{}');
+            const sections = state.sections || [];
+            const sec = sections.find(s => s.name === sectionName);
+            if (!sec) { showToast('Categoría no encontrada'); return; }
+            const allIds = sections.flatMap(s => s.products.map(p => p.id));
+            const newId = allIds.length > 0 ? Math.max(...allIds) + 1 : 1;
+            sec.products.push({
+                id: newId,
+                name: name,
+                price: price,
+                img: '',
+                emoji: emoji,
+                gradient: SECTION_GRADIENTS[sectionName],
+                description: name + ' fresco y de la mejor calidad.',
+                sectionId: sec.id,
+                sectionName: sec.name
+            });
+            sessionStorage.setItem('toquefinal_state', JSON.stringify(state));
+            hideAddForm();
+            renderProducts();
+            showToast('Producto agregado correctamente');
+        }
+
+        function deleteProduct(productId) {
+            if (!confirm('¿Eliminar este producto?')) return;
+            const state = JSON.parse(sessionStorage.getItem('toquefinal_state') || '{}');
+            const sections = state.sections || [];
+            sections.forEach(sec => {
+                sec.products = sec.products.filter(p => p.id !== productId);
+            });
+            state.sections = sections;
+            sessionStorage.setItem('toquefinal_state', JSON.stringify(state));
+            renderProducts();
+            showToast('Producto eliminado');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const auth = document.getElementById('auth-screen');
+                if (auth.style.display !== 'none') doAdminLogin();
+            }
+        });
+    </script>
+</body>
+</html>

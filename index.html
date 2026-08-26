@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a3c2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>ToqueFinal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- ═══ LOGIN ═══ -->
+        <div id="screen-login" class="screen active">
+            <div class="login-container">
+                <div class="login-form-card">
+                    <div class="login-logo">
+                        <svg class="logo-svg login-logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M60 10 L95 35 L85 35 L85 90 L70 90 L70 50 L60 35 L50 50 L50 90 L35 90 L35 35 L25 35 Z" />
+                            <path d="M40 92 L80 92 L80 105 L40 105 Z" />
+                        </svg>
+                        <h1 class="brand-name brand-name-dark">ToqueFinal</h1>
+                        <p class="login-tagline login-tagline-dark">Tu mercado favorito</p>
+                    </div>
+                    <h2>Iniciar sesión</h2>
+                    <p class="login-subtitle">Ingresa tus datos para continuar</p>
+                    <div class="input-group">
+                        <label>Teléfono (10 dígitos)</label>
+                        <input type="tel" id="login-phone" placeholder="3001234567" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').substring(0,10)">
+                    </div>
+                    <div class="input-group">
+                        <label>Correo electrónico</label>
+                        <input type="email" id="login-email" placeholder="correo@gmail.com" autocomplete="email">
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="login-password" placeholder="Tu contraseña">
+                    </div>
+                    <button class="btn-primary" onclick="doLogin()">Iniciar sesión</button>
+                    <p class="terms-text" style="margin-top:1.25rem">¿No tienes cuenta? <a href="#" onclick="goToPhoneRegister()">Crear cuenta</a></p>
+                    <p class="terms-text">Al continuar aceptas nuestros <a href="TERMINOSYSERVICIOS.html" target="_blank">Términos de servicio</a> y <a href="POLITICADEPRIVACIDAD.html" target="_blank">Política de privacidad</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ REGISTER ═══ -->
+        <div id="screen-register" class="screen">
+            <div class="register-header">
+                <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 10 L95 35 L85 35 L85 90 L70 90 L70 50 L60 35 L50 50 L50 90 L35 90 L35 35 L25 35 Z" />
+                    <path d="M40 92 L80 92 L80 105 L40 105 Z" />
+                </svg>
+                <h1 class="brand-name">ToqueFinal</h1>
+            </div>
+            <div class="register-form-card">
+                <h2>Datos de registro</h2>
+                <p class="login-subtitle">Completa tu perfil para continuar</p>
+                <div class="input-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="reg-email" placeholder="correo@gmail.com">
+                </div>
+                <div class="input-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="reg-name" placeholder="Tu nombre">
+                </div>
+                <div class="input-group">
+                    <label>Dirección</label>
+                    <input type="text" id="reg-address" placeholder="Tu dirección">
+                </div>
+                <div class="input-group">
+                    <label>Teléfono (10 dígitos)</label>
+                    <input type="tel" id="reg-phone" placeholder="3001234567" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').substring(0,10)">
+                </div>
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres">
+                </div>
+                <button class="btn-primary" onclick="completeRegistration()">Crear cuenta</button>
+                <p class="terms-text" style="margin-top:1.25rem">¿Ya tienes cuenta? <a href="#" onclick="showScreen('screen-login');return false">Iniciar sesión</a></p>
+            </div>
+        </div>
+
+        <!-- ═══ HOME ═══ -->
+        <div id="screen-home" class="screen">
+            <div class="home-header">
+                <div class="home-header-top">
+                    <div class="home-greeting">
+                        Hola 👋
+                        <strong id="home-username">Usuario</strong>
+                    </div>
+                    <div class="home-avatar" onclick="navTo('screen-profile')">
+                        <span class="material-icons-outlined">person</span>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <span class="material-icons-outlined">search</span>
+                    <input type="text" id="search-input" placeholder="Buscar productos frescos…"
+                        oninput="filterProducts()">
+                </div>
+            </div>
+
+            <div class="home-content">
+                <div class="quick-filters">
+                    <button class="filter-chip active" onclick="showFavorites()">
+                        <span class="material-icons-outlined">favorite_border</span> Favoritos
+                    </button>
+                    <button class="filter-chip" onclick="showHistorial()">
+                        <span class="material-icons-outlined">history</span> Historial
+                    </button>
+                    <button class="filter-chip" onclick="showSeguidos()">
+                        <span class="material-icons-outlined">person_outline</span> Seguidos
+                    </button>
+                    <button class="filter-chip" onclick="showGuardados()">
+                        <span class="material-icons-outlined">bookmark_border</span> Guardados
+                    </button>
+                </div>
+
+                <div class="hero-section">
+                    <div class="hero-text">
+                        <h2>Productos<br>frescos hoy</h2>
+                        <p>Envío gratis en tu primera compra</p>
+                    </div>
+                    <div class="hero-logo">
+                        <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M60 10 L95 35 L85 35 L85 90 L70 90 L70 50 L60 35 L50 50 L50 90 L35 90 L35 35 L25 35 Z" />
+                            <path d="M40 92 L80 92 L80 105 L40 105 Z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h3>Categorías</h3>
+                    <button class="see-all-btn" onclick="showAllSections()">
+                        Ver todas <span class="material-icons-outlined">chevron_right</span>
+                    </button>
+                </div>
+                <div class="sections-carousel" id="sections-carousel"></div>
+
+                <div class="section-header">
+                    <h3>Más comprados</h3>
+                    <span class="see-all-btn">Ver todo <span class="material-icons-outlined">chevron_right</span></span>
+                </div>
+                <div class="products-grid" id="products-grid"></div>
+                <div style="height:12px"></div>
+            </div>
+        </div>
+
+        <!-- ═══ SECTION PRODUCTS ═══ -->
+        <div id="screen-section" class="screen">
+            <div class="section-detail-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="goBack()">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3 id="section-title">Sección</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div class="products-full-grid" id="section-products-grid"></div>
+            </div>
+        </div>
+
+        <!-- ═══ PRODUCT DETAIL ═══ -->
+        <div id="screen-product" class="screen">
+            <div class="product-detail-container">
+                <div class="top-bar transparent">
+                    <button class="back-btn" onclick="goBack()">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Detalle</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div class="product-image-large" id="product-detail-image"></div>
+                <div class="product-info-panel">
+                    <span class="product-section-tag" id="product-detail-section">Categoría</span>
+                    <h2 id="product-detail-name"></h2>
+                    <p class="product-price-large" id="product-detail-price"></p>
+                    <p class="product-description" id="product-detail-desc"></p>
+                    <div class="product-action-buttons">
+                        <button id="btn-follow" class="btn-follow" onclick="toggleFollow(window.currentProductId)">
+                            <span class="material-icons-outlined">person_add</span> Seguir
+                        </button>
+                        <button id="btn-save" class="btn-save" onclick="toggleSave(window.currentProductId)">
+                            <span class="material-icons-outlined">bookmark_border</span>
+                        </button>
+                        <button id="btn-favorite" class="btn-save" onclick="toggleFavorite(window.currentProductId)">
+                            <span class="material-icons-outlined">favorite_border</span>
+                        </button>
+                    </div>
+                    <div class="product-options">
+                        <div class="option-row" onclick="showShippingInfo()">
+                            <div class="option-icon">
+                                <span class="material-icons-outlined">local_shipping</span>
+                            </div>
+                            <div class="option-text">
+                                <span class="option-label">Tipo de envío</span>
+                                <span class="option-value">Ver métodos disponibles</span>
+                            </div>
+                            <span class="material-icons-outlined">chevron_right</span>
+                        </div>
+                        <div class="option-row" onclick="showPaymentModal()">
+                            <div class="option-icon">
+                                <span class="material-icons-outlined">credit_card</span>
+                            </div>
+                            <div class="option-text">
+                                <span class="option-label">Método de pago</span>
+                                <span class="option-value">Ver métodos disponibles</span>
+                            </div>
+                            <span class="material-icons-outlined">chevron_right</span>
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <button class="qty-btn" onclick="decreaseQty()">−</button>
+                        <span id="product-qty">1</span>
+                        <button class="qty-btn" onclick="increaseQty()">+</button>
+                    </div>
+                    <button class="btn-add-cart" onclick="addToCart()">
+                        Agregar al carrito
+                    </button>
+                    <div style="height:24px"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ CART ═══ -->
+        <div id="screen-cart" class="screen">
+            <div class="cart-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="goBack()">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Mi carrito</h3>
+                    <div style="width:38px"></div>
+                </div>
+
+                <div class="checkout-section" onclick="showAddressModal()">
+                    <div class="checkout-label">Dirección</div>
+                    <div class="checkout-value">
+                        <span id="checkout-address">Agregar dirección de envío</span>
+                        <span class="material-icons-outlined">chevron_right</span>
+                    </div>
+                </div>
+
+                <div class="checkout-section" onclick="showDeliveryModal()">
+                    <div class="checkout-label">Envío</div>
+                    <div class="checkout-value">
+                        <span id="checkout-delivery">Gratis <small style="color:var(--muted)">Estándar | 3-4
+                                días</small></span>
+                        <span class="material-icons-outlined">chevron_right</span>
+                    </div>
+                </div>
+
+                <div class="checkout-section" onclick="showPaymentModal()">
+                    <div class="checkout-label">Pago</div>
+                    <div class="checkout-value">
+                        <span id="checkout-payment">Visa *1234</span>
+                        <span class="material-icons-outlined">chevron_right</span>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <div class="checkout-label">Promo</div>
+                    <div class="checkout-value">
+                        <input type="text" placeholder="Código de promoción" class="promo-input">
+                        <span class="material-icons-outlined">chevron_right</span>
+                    </div>
+                </div>
+
+                <div class="checkout-items">
+                    <div class="checkout-items-header">
+                        <span>Producto</span>
+                        <span>Cant. × Precio</span>
+                        <span>Total</span>
+                    </div>
+                    <div id="cart-items-list"></div>
+                </div>
+
+                <div class="checkout-totals">
+                    <div class="total-row">
+                        <span>Subtotal (<span id="cart-count">0</span> items)</span>
+                        <span id="cart-subtotal">$0</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Envío</span>
+                        <span id="cart-delivery">Gratis</span>
+                    </div>
+                    <div class="total-row total-final">
+                        <span>Total</span>
+                        <span id="cart-total">$0</span>
+                    </div>
+                </div>
+
+                <div style="padding:1rem">
+                    <button class="btn-buy" onclick="processPayment()">PAGAR AHORA</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ SUCCESS ═══ -->
+        <div id="screen-success" class="screen">
+            <div class="success-container">
+                <div class="success-animation">
+                    <div class="success-circle">
+                        <span class="checkmark">✅</span>
+                    </div>
+                </div>
+                <h2>¡Pago exitoso!</h2>
+                <p class="success-msg">Tu pedido está en camino</p>
+                <div class="order-number-box">
+                    <p>Número de orden</p>
+                    <h1 id="order-number" class="order-num"></h1>
+                </div>
+                <div class="order-details" id="order-details"></div>
+                <button class="btn-primary" onclick="backToHome()">Volver al inicio</button>
+            </div>
+        </div>
+
+        <!-- ═══ ALL SECTIONS ═══ -->
+        <div id="screen-all-sections" class="screen">
+            <div class="all-sections-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="goBack()">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Todas las categorías</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div class="all-sections-grid" id="all-sections-grid"></div>
+            </div>
+        </div>
+
+        <!-- ═══ NOTIFICATIONS ═══ -->
+        <div id="screen-notifications" class="screen">
+            <div class="notifications-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="navTo('screen-home')">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Notificaciones</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div id="notifications-list" class="list-body"></div>
+            </div>
+        </div>
+
+        <!-- ═══ MIS PEDIDOS ═══ -->
+        <div id="screen-orders" class="screen">
+            <div class="orders-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="navTo('screen-profile')">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Mis Pedidos</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div id="orders-list" class="list-body"></div>
+            </div>
+        </div>
+
+        <!-- ═══ SEGUIDOS ═══ -->
+        <div id="screen-seguidos" class="screen">
+            <div class="section-detail-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="navTo('screen-home')">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Seguidos</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div id="seguidos-list" class="products-full-grid"></div>
+            </div>
+        </div>
+
+        <!-- ═══ GUARDADOS ═══ -->
+        <div id="screen-guardados" class="screen">
+            <div class="section-detail-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="navTo('screen-home')">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Guardados</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div id="guardados-list" class="products-full-grid"></div>
+            </div>
+        </div>
+
+        <!-- ═══ HISTORIAL ═══ -->
+        <div id="screen-historial" class="screen">
+            <div class="notifications-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="navTo('screen-home')">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Historial</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div id="historial-list" class="list-body"></div>
+            </div>
+        </div>
+
+        <!-- ═══ CONFIGURACIÓN ═══ -->
+        <div id="screen-settings" class="screen">
+            <div class="settings-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="navTo('screen-profile')">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Configuración</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div class="settings-body">
+                    <div class="settings-section-card">
+                        <h4 class="settings-group-title">Mis datos</h4>
+                        <div class="input-group">
+                            <label>Nombre</label>
+                            <input type="text" id="settings-name" placeholder="Tu nombre">
+                        </div>
+                        <div class="input-group">
+                            <label>Teléfono</label>
+                            <input type="tel" id="settings-phone" placeholder="3001234567" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').substring(0,10)">
+                        </div>
+                        <button class="btn-primary" onclick="saveSettings()">Guardar cambios</button>
+                    </div>
+                    <div class="settings-info-card">
+                        <div class="settings-info-icon"><span class="material-icons-outlined">schedule</span></div>
+                        <div>
+                            <strong>Horario de atención</strong>
+                            <p>Lun – Sab · 7:00 am – 8:00 pm</p>
+                            <p>Dom · 8:00 am – 4:00 pm</p>
+                        </div>
+                    </div>
+                    <div class="settings-info-card" onclick="window.open('https://wa.me/573219879580','_blank')" style="cursor:pointer">
+                        <div class="settings-info-icon"><span class="material-icons-outlined">phone</span></div>
+                        <div>
+                            <strong>Llámanos por WhatsApp</strong>
+                            <p>+57 321 987 9580</p>
+                        </div>
+                    </div>
+                    <div style="padding:0 1rem 2rem">
+                        <button class="btn-logout" onclick="logout()">
+                            <span class="material-icons-outlined">logout</span>
+                            Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ PROFILE ═══ -->
+        <div id="screen-profile" class="screen">
+            <div class="profile-container">
+                <div class="profile-hero">
+                    <div class="profile-avatar-wrap">
+                        <span class="material-icons-outlined">person</span>
+                    </div>
+                    <div class="profile-hero-text">
+                        <h3 id="profile-name">Usuario</h3>
+                        <p id="profile-email">correo@gmail.com</p>
+                    </div>
+                </div>
+                <div class="profile-menu-card">
+                    <div class="profile-menu-item" onclick="showOrders()">
+                        <div class="profile-menu-icon"><span class="material-icons-outlined">shopping_bag</span></div>
+                        <span class="profile-menu-label">Mis Pedidos</span>
+                        <span class="material-icons-outlined">chevron_right</span>
+                    </div>
+                    <div class="profile-menu-item" onclick="showAddresses()">
+                        <div class="profile-menu-icon"><span class="material-icons-outlined">location_on</span></div>
+                        <span class="profile-menu-label">Mis Direcciones</span>
+                        <span class="material-icons-outlined">chevron_right</span>
+                    </div>
+                    <div class="profile-menu-item" onclick="showPaymentMethods()">
+                        <div class="profile-menu-icon"><span class="material-icons-outlined">credit_card</span></div>
+                        <span class="profile-menu-label">Métodos de Pago</span>
+                        <span class="material-icons-outlined">chevron_right</span>
+                    </div>
+                    <div class="profile-menu-item" onclick="showSettings()">
+                        <div class="profile-menu-icon"><span class="material-icons-outlined">settings</span></div>
+                        <span class="profile-menu-label">Configuración</span>
+                        <span class="material-icons-outlined">chevron_right</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ FAVORITOS ═══ -->
+        <div id="screen-favorites" class="screen">
+            <div class="section-detail-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="navTo('screen-home')">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Favoritos</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div id="favorites-list" class="products-full-grid"></div>
+            </div>
+        </div>
+
+        <!-- ═══ MIS DIRECCIONES ═══ -->
+        <div id="screen-addresses" class="screen">
+            <div class="settings-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="navTo('screen-profile')">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Mis Direcciones</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div id="addresses-list" class="list-body"></div>
+                <div style="padding:0 1rem 2rem">
+                    <button class="btn-primary" onclick="showAddAddressForm()">Agregar nueva dirección</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ MÉTODOS DE PAGO ═══ -->
+        <div id="screen-payment-methods" class="screen">
+            <div class="settings-container">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="navTo('screen-profile')">
+                        <span class="material-icons-outlined">chevron_left</span>
+                    </button>
+                    <h3>Métodos de Pago</h3>
+                    <div style="width:38px"></div>
+                </div>
+                <div id="payment-methods-list" class="list-body"></div>
+                <div style="padding:0 1rem 2rem">
+                    <button class="btn-primary" onclick="showAddPaymentForm()">Agregar método de pago</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ BOTTOM NAV ═══ -->
+        <nav class="bottom-nav hidden" id="bottom-nav">
+            <button class="nav-item active" data-screen="screen-home" onclick="navTo('screen-home')">
+                <span class="material-icons-outlined">home</span>
+                <small>Inicio</small>
+            </button>
+            <button class="nav-item" data-screen="screen-all-sections" onclick="showAllSections()">
+                <span class="material-icons-outlined">grid_view</span>
+                <small>Explorar</small>
+            </button>
+            <button class="nav-item" data-screen="screen-cart" onclick="navTo('screen-cart')">
+                <span class="material-icons-outlined">shopping_cart</span>
+                <small>Carrito</small>
+                <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+            </button>
+            <button class="nav-item" data-screen="screen-notifications" onclick="renderNotifications()">
+                <span class="material-icons-outlined">notifications_none</span>
+                <small>Alertas</small>
+            </button>
+            <button class="nav-item" data-screen="screen-profile" onclick="navTo('screen-profile')">
+                <span class="material-icons-outlined">person_outline</span>
+                <small>Perfil</small>
+            </button>
+        </nav>
+
+        <!-- ═══ MODALS ═══ -->
+
+        <!-- Dirección -->
+        <div class="modal-overlay" id="modal-address">
+            <div class="modal-sheet">
+                <div class="modal-header">
+                    <h3>Dirección de envío</h3>
+                    <button class="modal-close" onclick="closeModal('modal-address')">
+                        <span class="material-icons-outlined">close</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="address-modal-body">
+                    <!-- populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Envío -->
+        <div class="modal-overlay" id="modal-delivery">
+            <div class="modal-sheet">
+                <div class="modal-header">
+                    <h3>Tipo de envío</h3>
+                    <button class="modal-close" onclick="closeModal('modal-delivery')">
+                        <span class="material-icons-outlined">close</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="delivery-option" onclick="selectDelivery('Gratis','Estándar | 3-4 días',0)">
+                        <div><strong>Estándar</strong>
+                            <p>3-4 días hábiles</p>
+                        </div>
+                        <span class="delivery-price">Gratis</span>
+                    </div>
+                    <div class="delivery-option" onclick="selectDelivery('$10.000','Express | 1-2 días',10000)">
+                        <div><strong>Express</strong>
+                            <p>1-2 días hábiles</p>
+                        </div>
+                        <span class="delivery-price">$10.000</span>
+                    </div>
+                    <div class="delivery-option" onclick="selectDelivery('$20.000','Mismo día',20000)">
+                        <div><strong>Mismo día</strong>
+                            <p>Entrega hoy</p>
+                        </div>
+                        <span class="delivery-price">$20.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Método de pago -->
+        <div class="modal-overlay" id="modal-payment">
+            <div class="modal-sheet">
+                <div class="modal-header">
+                    <h3>Método de pago</h3>
+                    <button class="modal-close" onclick="closeModal('modal-payment')">
+                        <span class="material-icons-outlined">close</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="payment-option" onclick="selectPayment('Visa *1234')">
+                        <span class="material-icons-outlined">credit_card</span>
+                        <div><strong>Visa</strong>
+                            <p>**** **** **** 1234</p>
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('Mastercard *5678')">
+                        <span class="material-icons-outlined">credit_card</span>
+                        <div><strong>Mastercard</strong>
+                            <p>**** **** **** 5678</p>
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('Nequi')">
+                        <span class="material-icons-outlined">account_balance_wallet</span>
+                        <div><strong>Nequi</strong>
+                            <p>Pago digital</p>
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('Daviplata')">
+                        <span class="material-icons-outlined">account_balance_wallet</span>
+                        <div><strong>Daviplata</strong>
+                            <p>Pago digital</p>
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('Efectivo contra entrega')">
+                        <span class="material-icons-outlined">payments</span>
+                        <div><strong>Efectivo</strong>
+                            <p>Contra entrega</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info envío -->
+        <div class="modal-overlay" id="modal-shipping-info">
+            <div class="modal-sheet">
+                <div class="modal-header">
+                    <h3>Métodos de envío</h3>
+                    <button class="modal-close" onclick="closeModal('modal-shipping-info')">
+                        <span class="material-icons-outlined">close</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="info-card">
+                        <span class="material-icons-outlined">local_shipping</span>
+                        <div><strong>Estándar — Gratis</strong>
+                            <p>Entrega en 3-4 días hábiles</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <span class="material-icons-outlined">airport_shuttle</span>
+                        <div><strong>Express — $10.000</strong>
+                            <p>Entrega en 1-2 días hábiles</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <span class="material-icons-outlined">electric_moped</span>
+                        <div><strong>Mismo día — $20.000</strong>
+                            <p>Entrega el mismo día del pedido</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info pago -->
+        <div class="modal-overlay" id="modal-payment-info">
+            <div class="modal-sheet">
+                <div class="modal-header">
+                    <h3>Métodos de pago</h3>
+                    <button class="modal-close" onclick="closeModal('modal-payment-info')">
+                        <span class="material-icons-outlined">close</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="info-card">
+                        <span class="material-icons-outlined">credit_card</span>
+                        <div><strong>Tarjeta crédito/débito</strong>
+                            <p>Visa, Mastercard, Amex</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <span class="material-icons-outlined">account_balance_wallet</span>
+                        <div><strong>Billeteras digitales</strong>
+                            <p>Nequi, Daviplata</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <span class="material-icons-outlined">payments</span>
+                        <div><strong>Efectivo</strong>
+                            <p>Pago contra entrega</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast">
+            <span class="material-icons-outlined">check_circle</span>
+            <span id="toast-message">Producto agregado</span>
+        </div>
+
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
